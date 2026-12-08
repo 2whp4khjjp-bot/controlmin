@@ -28,6 +28,8 @@ Abre http://localhost:4173. También puedes ejecutar `npm run dev`. No requiere 
 - Dorsal por equipo y por partido; posiciones opcionales.
 - Convocatoria y titulares independientes de la plantilla.
 - Fútbol 7 / 11 y partidos de una o dos partes, con tiempos reales de cámara.
+- Informe acumulado en «Informes»: equipo o todos los equipos, fecha de corte, minutos exactos por jugador y relación de partidos. Solo cuenta finalizados hasta esa fecha.
+- Exportación del acumulado con el mismo diseño: PDF 9:16, imágenes ZIP, PNG continuo, A4, CSV, resumen y JSON de consulta. Detalle opcional con tramos y eventos de cada partido.
 - Campo con jugadores colocados por formación inicial (fútbol 7 y fútbol 11), sistemas personalizados y portero.
 - Cambios de formación e intercambios de posiciones por pulsación, con tiempo de cámara y constancia en el informe.
 - Cambio a petición del árbitro: sustitución temporal que permite el regreso manual del niño.

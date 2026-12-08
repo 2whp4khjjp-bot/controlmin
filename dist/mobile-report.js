@@ -36,7 +36,7 @@ export function mobileReportPages({match:m,teamName,rows,duration,demo=false}){
 }
 const enc=new TextEncoder();
 function concat(parts){const size=parts.reduce((s,p)=>s+p.length,0),out=new Uint8Array(size);let at=0;for(const p of parts){out.set(p,at);at+=p.length;}return out;}
-async function canvasBlob(canvas,type='image/png'){const b=await new Promise(resolve=>canvas.toBlob(resolve,type,.94));if(!b)throw Error('No se ha podido generar el archivo.');return b;}
+async function canvasBlob(page,type='image/png'){const lazy=typeof page==='function',canvas=lazy?page():page;try{const b=await new Promise(resolve=>canvas.toBlob(resolve,type,.94));if(!b)throw Error('No se ha podido generar el archivo.');return b;}finally{if(lazy){canvas.width=0;canvas.height=0;}}}
 export async function mobilePDF(report){
  const n=report.pages.length,objects=new Map(),refs=Array.from({length:n},(_,i)=>3+i*3);
  objects.set(1,enc.encode('<< /Type /Catalog /Pages 2 0 R >>'));objects.set(2,enc.encode(`<< /Type /Pages /Count ${n} /Kids [${refs.map(id=>id+' 0 R').join(' ')}] >>`));
@@ -51,3 +51,5 @@ function bin(len){const b=new Uint8Array(len);return{b,v:new DataView(b.buffer)}
 export async function mobilePNGs(report){const locals=[],entries=[];let offset=0;
  for(let i=0;i<report.pages.length;i++){const name=enc.encode(report.base+'-'+String(i+1).padStart(2,'0')+'.png'),data=new Uint8Array(await (await canvasBlob(report.pages[i])).arrayBuffer()),crc=crc32(data),l=bin(30);l.v.setUint32(0,0x04034b50,true);l.v.setUint16(4,20,true);l.v.setUint16(6,0x800,true);l.v.setUint16(12,33,true);l.v.setUint32(14,crc,true);l.v.setUint32(18,data.length,true);l.v.setUint32(22,data.length,true);l.v.setUint16(26,name.length,true);locals.push(l.b,name,data);const e=bin(46);e.v.setUint32(0,0x02014b50,true);e.v.setUint16(4,20,true);e.v.setUint16(6,20,true);e.v.setUint16(8,0x800,true);e.v.setUint16(14,33,true);e.v.setUint32(16,crc,true);e.v.setUint32(20,data.length,true);e.v.setUint32(24,data.length,true);e.v.setUint16(28,name.length,true);e.v.setUint32(42,offset,true);entries.push(e.b,name);offset+=30+name.length+data.length;}
  const size=entries.reduce((s,e)=>s+e.length,0),end=bin(22);end.v.setUint32(0,0x06054b50,true);end.v.setUint16(8,report.pages.length,true);end.v.setUint16(10,report.pages.length,true);end.v.setUint32(12,size,true);end.v.setUint32(16,offset,true);return{blob:new Blob([...locals,...entries,end.b],{type:'application/zip'}),name:report.base+'-9x16.zip'};}
+
+export{surface,rect,text,lines,pageHeader,footer,track};

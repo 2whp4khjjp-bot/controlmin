@@ -25,3 +25,6 @@
 20. Las posiciones se intercambian pulsando dos puestos. Los cambios tácticos tienen tiempo y no alteran minutos. Las sustituciones heredan la posición del jugador saliente.
 21. Petición del árbitro es un cambio temporal con sustituto, no una expulsión permanente. El regreso requiere registrar otro cambio.
 22. Minutos y segundos son campos separados con dos puntos fijos; el cursor avanza tras dos cifras. El modo 100+ permite tiempos de cámara de tres o cuatro cifras.
+
+22. El informe acumulado filtra partidos finalizados por equipo y fecha (hasta hoy), conserva identidades compartidas y suma segundos antes de redondear. Su porcentaje usa el tiempo de las convocatorias de cada jugador.
+23. El acumulado exporta el orden visible y permite incluir detalle por partido. PDF y ZIP renderizan una página cada vez para mantener acotada la memoria; PNG continuo ofrece PDF/ZIP si supera el tamaño de un solo lienzo. El JSON del informe es de consulta y se distingue de las copias importables.
